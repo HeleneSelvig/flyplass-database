@@ -2,6 +2,31 @@
 -- https://www.sqlite.org/datatype3.html
 -- Vi regner dato og tid som tekst, da vi følger ISO8601-formatet
 
+DROP TABLE IF EXISTS Setereservasjon;
+DROP TABLE IF EXISTS Setekonfigurasjon;
+DROP TABLE IF EXISTS Medlemskap;
+DROP TABLE IF EXISTS Fordelsprogram;
+DROP TABLE IF EXISTS Innsjekk;
+DROP TABLE IF EXISTS Bagasjeinnsjekk;
+DROP TABLE IF EXISTS Premium;
+DROP TABLE IF EXISTS Budjsett;
+DROP TABLE IF EXISTS Økonomi;
+DROP TABLE IF EXISTS Billett;
+DROP TABLE IF EXISTS BillettKjøp;
+DROP TABLE IF EXISTS Kunde;
+DROP TABLE IF EXISTS Delflyvning;
+DROP TABLE IF EXISTS FlyvningsStatus;
+DROP TABLE IF EXISTS Flyvning;
+DROP TABLE IF EXISTS Delflyrute;
+DROP TABLE IF EXISTS OpereresAv;
+DROP TABLE IF EXISTS Flyrute;
+DROP TABLE IF EXISTS Fly;
+DROP TABLE IF EXISTS Flåte;
+DROP TABLE IF EXISTS Flytype;
+DROP TABLE IF EXISTS Flyprodusent;
+DROP TABLE IF EXISTS Flyselskap;
+DROP TABLE IF EXISTS Flyplass;
+
 CREATE TABLE "Flyplass" (
 	"Flyplasskode"	TEXT NOT NULL,
 	"Flyplassnavn"	TEXT NOT NULL,
@@ -98,8 +123,8 @@ CREATE TABLE "Flyvning" (
 CREATE TABLE "FlyvningsStatus" (
 	"FlyvningsStatusID" TEXT NOT NULL,
 	"Status" TEXT NOT NULL,
-	PRIMARY KEY("FlyvningsStatusID"),
-)
+	PRIMARY KEY("FlyvningsStatusID")
+);
 
 CREATE TABLE "Delflyvning" ( 
 	"Flyrutenummer"	TEXT NOT NULL,
@@ -212,7 +237,7 @@ CREATE TABLE "Innsjekk" (
 
 CREATE TABLE "Fordelsprogram" (
 	"Referansenummer"	INTEGER NOT NULL,
-	"Flyselskapskode"
+	"Flyselskapskode" INTEGER NOT NULL,
 	PRIMARY KEY("Referansenummer"),
 	FOREIGN KEY("Flyselskapskode") REFERENCES "Flyselskap"("Flyselskapskode")
 );
