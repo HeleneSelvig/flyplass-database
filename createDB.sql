@@ -80,8 +80,8 @@ CREATE TABLE "Fly" (
 CREATE TABLE "Flyrute" (
 	"Flyrutenummer"	TEXT NOT NULL,
 	"Ukedagskode"	INTEGER NOT NULL,
-	"Oppstartsdato"	TEXT NOT NULL,
-	"Sluttdato"	TEXT NOT NULL,
+	"Oppstartsdato"	TEXT,
+	"Sluttdato"	TEXT,
 	PRIMARY KEY("Flyrutenummer")
 );
 
@@ -98,8 +98,8 @@ CREATE TABLE "OpereresAv" (
 CREATE TABLE "Delflyrute" (
 	"Flyrutenummer"	TEXT NOT NULL,
 	"Nummer"	INTEGER NOT NULL,
-	"PlanlagtAnkomsttid"	TEXT NOT NULL,
 	"PlanlagtAvgangstid"	TEXT NOT NULL,
+	"PlanlagtAnkomsttid"	TEXT NOT NULL,
 	"AvgangsFlyplass"	TEXT NOT NULL,
 	"AnkomstFlyplass"	TEXT NOT NULL,
 	PRIMARY KEY("Flyrutenummer","Nummer"),
@@ -172,27 +172,23 @@ CREATE TABLE "Økonomi" (
 	"TidOpprettet"	TEXT NOT NULL,
 	"Type"	TEXT NOT NULL,
 	"Nummer"	INTEGER NOT NULL,
-	"Løpenummer"	TEXT NOT NULL,
 	"Flyrutenummer"	TEXT NOT NULL,
 	"Pris"	INTEGER NOT NULL,
 	PRIMARY KEY("BillettprisID"),
 	FOREIGN KEY("Flyrutenummer") REFERENCES "Flyrute"("Flyrutenummer"),
-	FOREIGN KEY("Løpenummer") REFERENCES "Flyvning"("Løpenummer"),
-	FOREIGN KEY("Nummer") REFERENCES "Delflyvning"("Nummer")
+	FOREIGN KEY("Nummer") REFERENCES "Delflyrute"("Nummer")
 );
 
-CREATE TABLE "Budjsett" (
+CREATE TABLE "Budsjett" (
 	"BillettprisID"	TEXT NOT NULL,
 	"TidOpprettet"	TEXT NOT NULL,
 	"Type"	TEXT NOT NULL,
 	"Nummer"	INTEGER NOT NULL,
-	"Løpenummer"	TEXT NOT NULL,
 	"Flyrutenummer"	TEXT NOT NULL,
 	"Pris"	INTEGER NOT NULL,
 	PRIMARY KEY("BillettprisID"),
 	FOREIGN KEY("Flyrutenummer") REFERENCES "Flyrute"("Flyrutenummer"),
-	FOREIGN KEY("Løpenummer") REFERENCES "Flyvning"("Løpenummer"),
-	FOREIGN KEY("Nummer") REFERENCES "Delflyvning"("Nummer")
+	FOREIGN KEY("Nummer") REFERENCES "Delflyrute"("Nummer")
 );
 
 CREATE TABLE "Premium" (
@@ -200,13 +196,11 @@ CREATE TABLE "Premium" (
 	"TidOpprettet"	TEXT NOT NULL,
 	"Type"	TEXT NOT NULL,
 	"Nummer"	INTEGER NOT NULL,
-	"Løpenummer"	TEXT NOT NULL,
 	"Flyrutenummer"	TEXT NOT NULL,
 	"Pris"	INTEGER NOT NULL,
 	PRIMARY KEY("BillettprisID"),
 	FOREIGN KEY("Flyrutenummer") REFERENCES "Flyrute"("Flyrutenummer"),
-	FOREIGN KEY("Løpenummer") REFERENCES "Flyvning"("Løpenummer"),
-	FOREIGN KEY("Nummer") REFERENCES "Delflyvning"("Nummer")
+	FOREIGN KEY("Nummer") REFERENCES "Delflyrute"("Nummer")
 );
 
 CREATE TABLE "Bagasjeinnsjekk" (
