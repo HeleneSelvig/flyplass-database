@@ -6,6 +6,3 @@ INSERT INTO Flyplass (Flyplasskode, Flyplassnavn) VALUES
 ('OSL', 'Oslo lufthavn, Gardermoen'),
 ('SVG', 'Stavanger lufthavn, Sola'),
 ('TRD', 'Trondheim lufthavn, Værnes');
-
-
-
