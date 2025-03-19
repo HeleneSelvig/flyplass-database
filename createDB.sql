@@ -117,11 +117,11 @@ CREATE TABLE "Flyvning" (
 	'Flyrutenummer'	TEXT NOT NULL,
 	'FlyvningsStatusID'	TEXT NOT NULL,
 	'Dato'	TEXT NOT NULL,
-	'RegistreringsNr'	TEXT NOT NULL,
+	'Registreringsnummer'	TEXT NOT NULL,
 	'Status'	TEXT NOT NULL,
 	PRIMARY KEY('Løpenummer','Flyrutenummer'),
 	FOREIGN KEY('Flyrutenummer') REFERENCES 'Flyrute'('Flyrutenummer'),
-	FOREIGN KEY('RegistreringsNr') REFERENCES 'Fly'('Registreringsnummer')
+	FOREIGN KEY('Registreringsnummer') REFERENCES 'Fly'('Registreringsnummer')
 	FOREIGN KEY('Status') REFERENCES 'FlyvningsStatus'('Status')
 );
 

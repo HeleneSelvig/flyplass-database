@@ -1,4 +1,8 @@
 DELETE FROM Flyrute;
+DELETE FROM Delflyrute;
+DELETE FROM Budsjett;
+DELETE FROM Økonomi;
+DELETE FROM Premium;
 
 INSERT INTO Flyrute (Flyrutenummer, Ukedagskode, Oppstartsdato, Sluttdato, Flyselskapskode, FlytypeNavn) VALUES
 ('WF1311', 12345, NULL, NULL, 'WF', 'Dash-8 100'),
