@@ -49,8 +49,8 @@ CREATE TABLE "Flyprodusent" (
 CREATE TABLE "Flytype" (
 	"FlytypeNavn"	TEXT NOT NULL,
 	"Produsentnavn"	TEXT NOT NULL,
-	"ProduksjonsStart"	INTEGER NOT NULL,
-	"ProduksjonsSlutt"	INTEGER NOT NULL,
+	"ProduksjonsStart"	INTEGER,
+	"ProduksjonsSlutt"	INTEGER,
 	"AntallSeter"	INTEGER NOT NULL,
 	PRIMARY KEY("FlytypeNavn")
 );
@@ -66,7 +66,7 @@ CREATE TABLE "Flåte" (
 CREATE TABLE "Fly" (
 	"Registreringsnummer"	TEXT NOT NULL,
 	"Serienummer"	TEXT NOT NULL,
-	"Navn"	TEXT NOT NULL,
+	"Navn"	TEXT,
 	"Driftsår"	INTEGER NOT NULL,
 	"FlytypeNavn"	TEXT NOT NULL,
 	"Flyselskapskode"	TEXT NOT NULL,
@@ -248,7 +248,8 @@ CREATE TABLE "Setekonfigurasjon" (
 	"Radnummer"	INTEGER NOT NULL,
 	"FlytypeNavn"	TEXT NOT NULL,
 	"Seter"	INTEGER NOT NULL,
-	"Nødutgang"	INTEGER NOT NULL,
+	"Nødutgang"	TEXT NOT NULL,
+	"Bokstav" TEXT NOT NULL,
 	PRIMARY KEY("Radnummer","FlytypeNavn"),
 	FOREIGN KEY("FlytypeNavn") REFERENCES "Flytype"("FlytypeNavn")
 );
