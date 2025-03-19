@@ -12,7 +12,7 @@ DROP TABLE IF EXISTS Budsjett;
 DROP TABLE IF EXISTS Økonomi;
 DROP TABLE IF EXISTS Premium;
 DROP TABLE IF EXISTS Billett;
-DROP TABLE IF EXISTS BillettKjøp;
+DROP TABLE IF EXISTS Billettkjøp;
 DROP TABLE IF EXISTS Kunde;
 DROP TABLE IF EXISTS Delflyvning;
 DROP TABLE IF EXISTS FlyvningsStatus;
@@ -153,7 +153,7 @@ CREATE TABLE 'Kunde' (
 	PRIMARY KEY('KundeID')
 );
 
-CREATE TABLE 'BillettKjøp' (
+CREATE TABLE 'Billettkjøp' (
 	'Referansenummer'	INTEGER NOT NULL,
 	'Totalsum'	INTEGER NOT NULL,
 	'KundeID'	INTEGER NOT NULL,
