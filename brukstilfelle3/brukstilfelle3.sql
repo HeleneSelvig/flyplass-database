@@ -16,13 +16,29 @@ INSERT INTO Delflyrute (Flyrutenummer, Nummer, PlanlagtAvgangstid, PlanlagtAnkom
 ('SK888', 2, '10:00', '11:10', 'TRD', 'BGO'),
 ('SK888', 3, '11:40', '12:10', 'BGO', 'SVG');
 
+INSERT INTO Budsjett (Type, Nummer, Flyrutenummer, Pris) VALUES
+('Budsjett', 1, 'WF1311', 599),
+('Budsjett', 1, 'WF1302', 599),
+('Budsjett', 1, 'DY753', 500),
+('Budsjett', 1, 'SK332', 500),
+('Budsjett', 1, 'SK888', 1000),
+('Budsjett', 2, 'SK888', 800),
+('Budsjett', 3, 'SK888', 350);
 
--- flyrutene og prisene skal inn
--- WF1311: TRD-BOO. 15:15-16:20. Ukedager: 12345 (mandag til fredag). Flys med Dash-8 100. Priser: 2018 (premium), 899 (økonomi), 599 (budsjett)
--- WF1302: BOO-TRD. 07:35-08:40. Ukedager: 12345. Flys med Dash-8 100. Priser: 2018 (premium), 899 (økonomi), 599 (budsjett)
--- DY753: TRD-OSL. 10:20-11:15. Ukedager: 1234567. Flys med Boeing 737 800. Priser: 1500, 1000, 500
--- SK332: OSL-TRD. 08:00-09:05. Ukedager: 1234567. Flys med Airbus a320neo. Priser: 1500, 1000, 500
--- SK888: TRD-BGO-SVG. Ukedager: 12345. Flys med Airbus a320neo.
---      TRD-BGO. 10:00-11:10. Priser: 2000, 1500, 800. [reise: TRD-BGO]	
---      BGO-SVG. 11:40-12:10. Priser: 1000, 700, 350. [reise: BGO-SVG]	
---      TRD-SVG. 10:00-12:10. Priser: 2200, 1700, 1000. [reise: TRD-SVG via BGO]
+INSERT INTO Økonomi (Type, Nummer, Flyrutenummer, Pris) VALUES
+('Økonomi', 1, 'WF1311', 899),
+('Økonomi', 1, 'WF1302', 899),
+('Økonomi', 1, 'DY753', 1000),
+('Økonomi', 1, 'SK332', 1000),
+('Økonomi', 1, 'SK888', 1700),
+('Økonomi', 2, 'SK888', 1500),
+('Økonomi', 3, 'SK888', 700);
+
+INSERT INTO Premium (Type, Nummer, Flyrutenummer, Pris) VALUES
+('Premium', 1, 'WF1311', 2018),
+('Premium', 1, 'WF1302', 2018),
+('Premium', 1, 'DY753', 1500),
+('Premium', 1, 'SK332', 1500),
+('Premium', 1, 'SK888', 2200),
+('Premium', 2, 'SK888', 2000),
+('Premium', 3, 'SK888', 1000);
