@@ -80,9 +80,13 @@ CREATE TABLE "Fly" (
 CREATE TABLE "Flyrute" (
 	"Flyrutenummer"	TEXT NOT NULL,
 	"Ukedagskode"	INTEGER NOT NULL,
-	"Oppstartsdato"	TEXT NOT NULL,
-	"Sluttdato"	TEXT NOT NULL,
-	PRIMARY KEY("Flyrutenummer")
+	"Oppstartsdato"	TEXT,
+	"Sluttdato"	TEXT,
+	"Flyselskapskode" TEXT,
+	"FlytypeNavn" TEXT,
+	PRIMARY KEY("Flyrutenummer"),
+	FOREIGN KEY("Flyselskapskode") REFERENCES "Flyselskap"("Flyselskapskode"),
+	FOREIGN KEY("FlytypeNavn") REFERENCES "Flytype"("FlytypeNavn")
 );
 
 CREATE TABLE "OpereresAv" (
@@ -111,19 +115,20 @@ CREATE TABLE "Delflyrute" (
 CREATE TABLE "Flyvning" (
 	"Løpenummer"	TEXT NOT NULL,
 	"Flyrutenummer"	TEXT NOT NULL,
-	"FlyvningsStatusID"	TEXT NOT NULL,
+	"Status"	TEXT NOT NULL,
 	"Dato"	TEXT NOT NULL,
-	"RegistreringsNr"	TEXT NOT NULL,
+	"RegistreringsNr"	TEXT,
 	PRIMARY KEY("Løpenummer","Flyrutenummer"),
 	FOREIGN KEY("Flyrutenummer") REFERENCES "Flyrute"("Flyrutenummer"),
-	FOREIGN KEY("RegistreringsNr") REFERENCES "Fly"("Registreringsnummer")
-	FOREIGN KEY("FlyvningsStatusID") REFERENCES "FlyvningsStatus"("FlyvningsStatusID")
+	FOREIGN KEY("RegistreringsNr") REFERENCES "Fly"("Registreringsnummer"),
+	FOREIGN KEY("Status") REFERENCES "FlyvningsStatus"("Status")
 );
 
 CREATE TABLE "FlyvningsStatus" (
-	"FlyvningsStatusID" TEXT NOT NULL,
 	"Status" TEXT NOT NULL,
-	PRIMARY KEY("FlyvningsStatusID")
+	PRIMARY KEY("FlyvningsStatusID"),
+	FOREIGN KEY("Flyrutenummer") REFERENCES "Flyrute"("Flyrutenummer"),
+	FOREIGN KEY("Løpenummer") REFERENCES "Flyvning"("Løpenummer")
 );
 
 CREATE TABLE "Delflyvning" ( 
