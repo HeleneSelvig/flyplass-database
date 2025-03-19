@@ -163,11 +163,20 @@ CREATE TABLE 'Billettkjøp' (
 
 CREATE TABLE 'Billett' (
 	'Billettnummer'	INTEGER NOT NULL,
-	'Referansenummer'	INTEGER NOT NULL,
-	'Type'	INTEGER NOT NULL,
-	'TidKjøpt'	INTEGER NOT NULL,
+	'Referansenummer' INTEGER NOT NULL,
+	'Type' INTEGER NOT NULL,
+	'Rad' INTEGER NOT NULL,
+	'Bokstav' TEXT NOT NULL,
+	'Nummer' INTEGER NOT NULL,
+	'Løpenummer' INTEGER NOT NULL,
+	'Flyrutenummer' TEXT NOT NULL,
 	PRIMARY KEY('Billettnummer','Referansenummer'),
-	FOREIGN KEY('Referansenummer') REFERENCES 'Billettkjøp'('Referansenummer')
+	FOREIGN KEY('Referansenummer') REFERENCES 'Billettkjøp'('Referansenummer'),
+	FOREIGN KEY('Rad') REFERENCES 'Setereservasjon'('Rad')
+	FOREIGN KEY('Bokstav') REFERENCES 'Setereservasjon'('Bokstav'),
+	FOREIGN KEY('Nummer') REFERENCES 'Delflyvning'('Nummer'),
+	FOREIGN KEY('Løpenummer') REFERENCES 'Flyvning'('Løpenummer'),
+	FOREIGN KEY('Flyrutenummer') REFERENCES 'Flyrute'('Flyrutenummer')
 );
 
 CREATE TABLE 'Budsjett' (
