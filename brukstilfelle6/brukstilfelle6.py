@@ -1,48 +1,45 @@
 import sqlite3
 
-def hent_ruter(flyplass, ukedag, retning):
-    with sqlite3.connect('flydb.sqlite') as con:
-        cur = con.cursor()
 
-        if retning == "avgang":
-            cur.execute("""
-                SELECT d.Flyrutenummer, d.PlanlagtAvgangstid, d.PlanlagtAnkomsttid, d.AvgangsFlyplass, d.AnkomstFlyplass
-                FROM Delflyrute d
-                JOIN Flyrute f ON d.Flyrutenummer = f.Flyrutenummer
-                WHERE d.AvgangsFlyplass = ? AND f.Ukedagskode = ?
-                ORDER BY d.Flyrutenummer, d.Nummer
-            """, (flyplass, ukedag))
-        elif retning == "ankomst":
-            cur.execute("""
-                SELECT d.Flyrutenummer, d.PlanlagtAvgangstid, d.PlanlagtAnkomsttid, d.AvgangsFlyplass, d.AnkomstFlyplass
-                FROM Delflyrute d
-                JOIN Flyrute f ON d.Flyrutenummer = f.Flyrutenummer
-                WHERE d.AnkomstFlyplass = ? AND f.Ukedagskode = ?
-                ORDER BY d.Flyrutenummer, d.Nummer
-            """, (flyplass, ukedag))
-        else:
-            print("Feil input for retning. Skriv enten 'avgang' eller 'ankomst'")
-            return
+def finn_flyruter(flyplass, ukedag, retning):
+    conn = sqlite3.connect("flydb.sqlite")
+    cursor = conn.cursor()
 
-        ruter = {}
-        for rutenr, avgangstid, ankomsttid, avgangsflyplass, ankomstflyplass in cur:
-            if rutenr not in ruter:
-                ruter[rutenr] = {
-                    "avgangstid": avgangstid,
-                    "ankomsttid": ankomsttid,
-                    "flyplasser": [avgangsflyplass, ankomstflyplass]
-                }
-            else:
-                ruter[rutenr]["flyplasser"].append(ankomstflyplass)
+    if retning == "avgang":
+        query = """
+        SELECT d.Flyrutenummer, d.PlanlagtAvgangstid, GROUP_CONCAT(d.AnkomstFlyplass, ', ') AS Destinasjoner
+        FROM Delflyrute d
+        JOIN Flyrute f ON d.Flyrutenummer = f.Flyrutenummer
+        WHERE d.AvgangsFlyplass = ? AND f.Ukedagskode LIKE '%' || ? || '%'
+        GROUP BY d.Flyrutenummer, d.PlanlagtAvgangstid
+        ORDER BY d.PlanlagtAvgangstid;
+        """
+        tidstype = "Avgangstid"
+    else:
+        query = """
+        SELECT d.Flyrutenummer, d.PlanlagtAnkomsttid, GROUP_CONCAT(d.AvgangsFlyplass, ', ') AS Opprinnelsessteder
+        FROM Delflyrute d
+        JOIN Flyrute f ON d.Flyrutenummer = f.Flyrutenummer
+        WHERE d.AnkomstFlyplass = ? AND f.Ukedagskode LIKE '%' || ? || '%'
+        GROUP BY d.Flyrutenummer, d.PlanlagtAnkomsttid
+        ORDER BY d.PlanlagtAnkomsttid;
+        """
+        tidstype = "Ankomsttid"
 
-        for rutenr, info in ruter.items():
-            print(f"Rutenummer: {rutenr}")
-            print(f"Avgangstid: {info['avgangstid']}, Ankomsttid: {info['ankomsttid']}")
-            print("Flyplasser på ruten:", " -> ".join(info['flyplasser']))
-            print("-")
+    cursor.execute(query, (flyplass, str(ukedag)))
+    resultater = cursor.fetchall()
+    conn.close()
 
-if __name__ == "__main__":
-    flyplass = input("Skriv inn flyplasskode [BOO, BGO, OSL, SVG, TRD]: ").upper()
-    ukedag = int(input("Skriv inn ukedag som tall [1-7]: "))
-    retning = input("Skriv inn retning [avgang/ankomst]: ").lower()
-    hent_ruter(flyplass, ukedag, retning)
+    if resultater:
+        print("\nFlyruter funnet:")
+        for rad in resultater:
+            print(f"({rad[0]}, {tidstype}: {rad[1]}, {rad[2]})")
+    else:
+        print("Ingen flyruter funnet for dine valg.")
+
+
+flyplass = input("Skriv inn flyplasskode [BOO, BGO, OSL, SVG, TRD]: ").upper()
+ukedag = int(input("Skriv inn ukedag som tall [1-7]: "))
+retning = input("Skriv inn retning [avgang/ankomst]: ").lower()
+
+finn_flyruter(flyplass, ukedag, retning)

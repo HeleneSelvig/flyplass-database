@@ -115,13 +115,12 @@ CREATE TABLE 'Delflyrute' (
 CREATE TABLE "Flyvning" (
 	'Løpenummer'	TEXT NOT NULL,
 	'Flyrutenummer'	TEXT NOT NULL,
-	'FlyvningsStatusID'	TEXT NOT NULL,
 	'Dato'	TEXT NOT NULL,
-	'Registreringsnummer'	TEXT NOT NULL,
+	'Registreringsnummer'	TEXT,
 	'Status'	TEXT NOT NULL,
 	PRIMARY KEY('Løpenummer','Flyrutenummer'),
 	FOREIGN KEY('Flyrutenummer') REFERENCES 'Flyrute'('Flyrutenummer'),
-	FOREIGN KEY('Registreringsnummer') REFERENCES 'Fly'('Registreringsnummer')
+	FOREIGN KEY('Registreringsnummer') REFERENCES 'Fly'('Registreringsnummer'),
 	FOREIGN KEY('Status') REFERENCES 'FlyvningsStatus'('Status')
 );
 
@@ -129,7 +128,7 @@ CREATE TABLE "FlyvningsStatus" (
 	"Status" TEXT NOT NULL,
 	"Løpenummer"	TEXT NOT NULL,
 	"Flyrutenummer"	TEXT NOT NULL,
-	PRIMARY KEY("Status")
+	PRIMARY KEY("Status", "Løpenummer", "Flyrutenummer"),
 	FOREIGN KEY("Løpenummer") REFERENCES "Flyvning"("Løpenummer"),
 	FOREIGN KEY("Flyrutenummer") REFERENCES "Flyrute"("Flyrutenummer")
 );
