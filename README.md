@@ -1,5 +1,7 @@
 # TDT4145 Datamodellering og Databasesystemer - DB2
 
+Gruppe nummer 145
+
 Gruppemedlemmer: Helene Kolderup Selvig, Emma Felicia Weiby og Mari Gjul
 
 
