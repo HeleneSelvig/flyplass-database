@@ -12,7 +12,7 @@ DROP TABLE IF EXISTS Budsjett;
 DROP TABLE IF EXISTS Økonomi;
 DROP TABLE IF EXISTS Premium;
 DROP TABLE IF EXISTS Billett;
-DROP TABLE IF EXISTS BillettKjøp;
+DROP TABLE IF EXISTS Billettkjøp;
 DROP TABLE IF EXISTS Kunde;
 DROP TABLE IF EXISTS Delflyvning;
 DROP TABLE IF EXISTS FlyvningsStatus;
@@ -158,7 +158,7 @@ CREATE TABLE 'Kunde' (
 	PRIMARY KEY('KundeID')
 );
 
-CREATE TABLE 'BillettKjøp' (
+CREATE TABLE 'Billettkjøp' (
 	'Referansenummer'	INTEGER NOT NULL,
 	'Totalsum'	INTEGER NOT NULL,
 	'KundeID'	INTEGER NOT NULL,
@@ -168,11 +168,20 @@ CREATE TABLE 'BillettKjøp' (
 
 CREATE TABLE 'Billett' (
 	'Billettnummer'	INTEGER NOT NULL,
-	'Referansenummer'	INTEGER NOT NULL,
-	'Type'	INTEGER NOT NULL,
-	'TidKjøpt'	INTEGER NOT NULL,
+	'Referansenummer' INTEGER NOT NULL,
+	'Type' INTEGER NOT NULL,
+	'Rad' INTEGER NOT NULL,
+	'Bokstav' TEXT NOT NULL,
+	'Nummer' INTEGER NOT NULL,
+	'Løpenummer' INTEGER NOT NULL,
+	'Flyrutenummer' TEXT NOT NULL,
 	PRIMARY KEY('Billettnummer','Referansenummer'),
-	FOREIGN KEY('Referansenummer') REFERENCES 'Billettkjøp'('Referansenummer')
+	FOREIGN KEY('Referansenummer') REFERENCES 'Billettkjøp'('Referansenummer'),
+	FOREIGN KEY('Rad') REFERENCES 'Setereservasjon'('Rad')
+	FOREIGN KEY('Bokstav') REFERENCES 'Setereservasjon'('Bokstav'),
+	FOREIGN KEY('Nummer') REFERENCES 'Delflyvning'('Nummer'),
+	FOREIGN KEY('Løpenummer') REFERENCES 'Flyvning'('Løpenummer'),
+	FOREIGN KEY('Flyrutenummer') REFERENCES 'Flyrute'('Flyrutenummer')
 );
 
 CREATE TABLE 'Budsjett' (
