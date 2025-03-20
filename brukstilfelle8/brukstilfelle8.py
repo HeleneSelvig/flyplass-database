@@ -1,166 +1,130 @@
 import sqlite3
-import datetime
 
-def connect_to_db():
-    """Koble til SQLite-databasen."""
-    conn = sqlite3.connect('flydb.sqlite')
-    conn.row_factory = sqlite3.Row  # Dette gir tilgang til kolonner via navn
-    return conn
+def hent_setekonfigurasjon(conn, flytype):
+    """
+    Henter alle setene for en gitt flytype ved å slå opp radnummer og bokstav(er).
+    Bokstav-kolonnen inneholder en streng med setebokstaver (f.eks. "ABCDEF"),
+    og vi lager en liste med individuelle seteidentifikatorer.
+    """
+    cur = conn.cursor()
+    cur.execute("SELECT Radnummer, Bokstav FROM Setekonfigurasjon WHERE FlytypeNavn = ?", (flytype,))
+    rader = cur.fetchall()
+    alle_seter = []
+    for radnummer, bokstaver in rader:
+        # Lag et sete for hver bokstav i konfigurasjonen
+        for bokstav in bokstaver:
+            alle_seter.append((radnummer, bokstav))
+    return alle_seter
 
-def get_available_flights(conn):
-    """Hent alle planlagte flyvninger med detaljer."""
-    cursor = conn.cursor()
-    
+def hent_reserverte_seter_for_segment(conn, flyrutenummer, løpenummer, segment_nummer):
+    """
+    Henter de setene som er reservert (Status = 'tatt') for et spesifikt segment av flyvningen.
+    Her gjøres en join mellom Setereservasjon og Billett for å filtrere på riktig Løpenummer, Flyrutenummer og segment (Nummer).
+    """
+    cur = conn.cursor()
     query = """
-    SELECT f.Løpenummer, f.Flyrutenummer, f.Dato, fl.Navn AS FlyselskapNavn, 
-           ft.FlytypeNavn, ft.AntallSeter
-    FROM Flyvning f
-    JOIN Flyrute fr ON f.Flyrutenummer = fr.Flyrutenummer
-    JOIN Flyselskap fl ON fr.Flyselskapskode = fl.Flyselskapskode
-    JOIN Flytype ft ON fr.FlytypeNavn = ft.FlytypeNavn
-    WHERE f.Status = 'Planned'
-    ORDER BY f.Dato
+    SELECT s.Rad, s.Bokstav
+    FROM Setereservasjon s
+    JOIN Billett b ON s.Billettnummer = b.Billettnummer AND s.Referansenummer = b.Referansenummer
+    WHERE b.Løpenummer = ? AND b.Flyrutenummer = ? AND b.Nummer = ? AND s.Status = 'tatt'
     """
-    
-    cursor.execute(query)
-    return cursor.fetchall()
-
-def get_available_seats(conn, flight_number, flight_id):
-    """Hent ledige seter for en bestemt flyvning."""
-    cursor = conn.cursor()
-    
-    # Hent flytypen for denne flyvningen
-    aircraft_query = """
-    SELECT fr.FlytypeNavn
-    FROM Flyvning f
-    JOIN Flyrute fr ON f.Flyrutenummer = fr.Flyrutenummer
-    WHERE f.Flyrutenummer = ? AND f.Løpenummer = ?
-    """
-    cursor.execute(aircraft_query, (flight_number, flight_id))
-    result = cursor.fetchone()
-    
-    if not result:
-        return []
-        
-    aircraft_type = result['FlytypeNavn']
-    
-    # Hent alle seter for denne flytypen
-    seats_query = """
-    SELECT sc.Radnummer, sc.Bokstav, sc.Nødutgang
-    FROM Setekonfigurasjon sc
-    WHERE sc.FlytypeNavn = ?
-    ORDER BY sc.Radnummer, sc.Bokstav
-    """
-    cursor.execute(seats_query, (aircraft_type,))
-    all_seats = cursor.fetchall()
-    
-    # Hent reserverte seter for denne flyvningen
-    reserved_query = """
-    SELECT sr.Rad, sr.Bokstav
-    FROM Setereservasjon sr
-    JOIN Billett b ON sr.Billettnummer = b.Billettnummer AND sr.Referansenummer = b.Referansenummer
-    WHERE b.Flyrutenummer = ? AND b.Løpenummer = ? AND sr.Status = 'tatt'
-    """
-    cursor.execute(reserved_query, (flight_number, flight_id))
-    reserved_seats = {(row['Rad'], row['Bokstav']) for row in cursor.fetchall()}
-    
-    # Behandle seter for å formatere dem pent
-    available_seats = []
-    for seat in all_seats:
-        row = seat['Radnummer']
-        col = seat['Bokstav']
-        is_exit = seat['Nødutgang'] == 'TRUE'
-        is_reserved = (row, col) in reserved_seats
-        
-        if not is_reserved:
-            seat_info = {
-                'Rad': row,
-                'Sete': col,
-                'Nødutgang': 'Ja' if is_exit else 'Nei'
-            }
-            available_seats.append(seat_info)
-    
-    return available_seats
+    cur.execute(query, (løpenummer, flyrutenummer, segment_nummer))
+    return set(cur.fetchall())
 
 def main():
-    try:
-        conn = connect_to_db()
-        print("Velkommen til Fly-sete-finneren")
-        print("================================")
-        
-        # Vis tilgjengelige flyvninger
-        print("\nTilgjengelige flyvninger:")
-        flights = get_available_flights(conn)
-        
-        if not flights:
-            print("Ingen flyvninger tilgjengelig.")
-            return
-        
-        # Vis flyvninger
-        for i, flight in enumerate(flights, 1):
-            date_obj = datetime.datetime.strptime(flight['Dato'], '%Y-%m-%d').date()
-            formatted_date = date_obj.strftime('%d.%m.%Y')
-            
-            print(f"{i}. Flyrutenummer: {flight['Flyrutenummer']}, Dato: {formatted_date}, "
-                  f"Flyselskap: {flight['FlyselskapNavn']}, Flytype: {flight['FlytypeNavn']}")
-        
-        # La brukeren velge flyvning
-        while True:
-            try:
-                flight_choice = int(input("\nVelg en flyvning (nummer): "))
-                if 1 <= flight_choice <= len(flights):
-                    break
-                else:
-                    print(f"Vennligst velg et tall mellom 1 og {len(flights)}")
-            except ValueError:
-                print("Vennligst skriv inn et tall")
-        
-        selected_flight = flights[flight_choice - 1]
-        flight_number = selected_flight['Flyrutenummer']
-        flight_id = selected_flight['Løpenummer']
-        
-        # Vis flyvningsinformasjon
-        print(f"\nDu har valgt flyvning {flight_number} den {selected_flight['Dato']}")
-        print(f"Flyselskap: {selected_flight['FlyselskapNavn']}")
-        print(f"Flytype: {selected_flight['FlytypeNavn']}")
-        
-        # Vis ledige seter
-        print("\nSøker etter ledige seter...")
-        seats = get_available_seats(conn, flight_number, flight_id)
-        
-        if not seats:
-            print("Ingen ledige seter funnet for denne flyvningen.")
-        else:
-            print(f"\nLedige seter for flyvning {flight_number}:")
-            
-            # Organiser seter etter rad
-            rows = {}
-            for seat in seats:
-                row = seat['Rad']
-                if row not in rows:
-                    rows[row] = []
-                rows[row].append(seat)
-            
-            # Vis seter etter rad
-            for row in sorted(rows.keys()):
-                row_seats = rows[row]
-                # Sorter seter etter setebokstav
-                row_seats.sort(key=lambda s: s['Sete'])
-                
-                # Formater rad for visning
-                seat_info = f"Rad {row}: "
-                seat_info += ", ".join([f"{s['Sete']}" + (" (Nødutgang)" if s['Nødutgang'] == 'Ja' else "") for s in row_seats])
-                print(seat_info)
-            
-            print(f"\nTotalt {len(seats)} ledige seter funnet.")
+    # Koble til SQLite-databasen (pass på at filen "flydb.sqlite" eksisterer og har riktig skjema)
+    conn = sqlite3.connect("flydb.sqlite")
+    cur = conn.cursor()
     
-    except sqlite3.Error as e:
-        print(f"Databasefeil: {e}")
-    except Exception as e:
-        print(f"Feil: {e}")
-    finally:
-        if conn:
-            conn.close()
+    # Hent alle flyvninger fra tabellen Flyvning
+    cur.execute("SELECT Løpenummer, Flyrutenummer, Dato FROM Flyvning")
+    flyvninger = cur.fetchall()
+    if not flyvninger:
+        print("Ingen flyvninger tilgjengelig.")
+        return
+
+    # Skriv ut en nummerert liste over flyvninger
+    print("Tilgjengelige flyvninger:")
+    for idx, flight in enumerate(flyvninger, start=1):
+        løpenummer, flyrutenummer, dato = flight
+        print(f"{idx}. Flyrute: {flyrutenummer}, Dato: {dato} (Løpenummer: {løpenummer})")
+    
+    # La brukeren velge en flyvning
+    valg = input("Velg ønsket flyvning ved å skrive inn tallet: ")
+    try:
+        valgt_index = int(valg)
+        if valgt_index < 1 or valgt_index > len(flyvninger):
+            print("Ugyldig valg.")
+            return
+    except ValueError:
+        print("Du må skrive inn et gyldig tall.")
+        return
+
+    valgt_flyvning = flyvninger[valgt_index - 1]
+    løpenummer, flyrutenummer, dato = valgt_flyvning
+
+    # Hent Registreringsnummer for den valgte flyvningen
+    cur.execute("SELECT Registreringsnummer FROM Flyvning WHERE Løpenummer = ? AND Flyrutenummer = ? AND Dato = ?", 
+                (løpenummer, flyrutenummer, dato))
+    res = cur.fetchone()
+    if not res:
+        print(f"Ingen flyvning funnet for flyrute {flyrutenummer} på dato {dato}.")
+        return
+    registreringsnummer = res[0]
+
+    # Finn flytypen basert på registreringsnummeret
+    cur.execute("SELECT FlytypeNavn FROM Fly WHERE Registreringsnummer = ?", (registreringsnummer,))
+    res = cur.fetchone()
+    if not res:
+        print(f"Ingen flytype funnet for fly med registreringsnummer {registreringsnummer}.")
+        return
+    flytype = res[0]
+
+    # Hent full setekonfigurasjon for flytypen
+    alle_seter = hent_setekonfigurasjon(conn, flytype)
+    if not alle_seter:
+        print(f"Ingen setekonfigurasjon funnet for flytype {flytype}.")
+        return
+
+    # Hent alle delflyvninger for den valgte flyvningen
+    cur.execute("SELECT Nummer, PlanlagtAvgangstid, PlanlagtAnkomsttid FROM Delflyvning WHERE Flyrutenummer = ? AND Løpenummer = ?",
+                (flyrutenummer, løpenummer))
+    segmenter = cur.fetchall()
+    if not segmenter:
+        print("Ingen delflyvninger funnet for denne flyvningen.")
+        return
+
+    print(f"\nLedige seter for flyvningen {flyrutenummer} på {dato}:")
+    # Dersom det finnes flere delflyvninger, vis kun setene for de med segmentnummer > 1.
+    if len(segmenter) > 1:
+        for segment in segmenter:
+            segment_nummer, planlagt_avgang, planlagt_ankomst = segment
+            print(f"\nDelflyvning nummer {segment_nummer} (Avgang: {planlagt_avgang}, Ankomst: {planlagt_ankomst}):")
+            if segment_nummer == 1:
+                print("  (Setereservasjon for denne delflyvningen vises ikke)")
+            else:
+                reserverte = hent_reserverte_seter_for_segment(conn, flyrutenummer, løpenummer, segment_nummer)
+                ledige = [sete for sete in alle_seter if sete not in reserverte]
+                if ledige:
+                    for rad, sete in ledige:
+                        print(f"  Rad {rad}, sete {sete}")
+                else:
+                    print("  Ingen ledige seter.")
+            print("-" * 40)
+    else:
+        # Om det bare er én delflyvning, vis ledige seter for denne
+        segment_nummer, planlagt_avgang, planlagt_ankomst = segmenter[0]
+        reserverte = hent_reserverte_seter_for_segment(conn, flyrutenummer, løpenummer, segment_nummer)
+        ledige = [sete for sete in alle_seter if sete not in reserverte]
+        print(f"\nDelflyvning nummer {segment_nummer} (Avgang: {planlagt_avgang}, Ankomst: {planlagt_ankomst}):")
+        if ledige:
+            for rad, sete in ledige:
+                print(f"  Rad {rad}, sete {sete}")
+        else:
+            print("  Ingen ledige seter.")
+        print("-" * 40)
+
+    conn.close()
 
 if __name__ == "__main__":
     main()
