@@ -4,12 +4,12 @@ DELETE FROM Budsjett;
 DELETE FROM Økonomi;
 DELETE FROM Premium;
 
-INSERT INTO Flyrute (Flyrutenummer, Ukedagskode, Oppstartsdato, Sluttdato) VALUES
-('WF1311', 12345, NULL, NULL),
-('WF1302', 12345, NULL, NULL),
-('DY753', 1234567, NULL, NULL),
-('SK332', 1234567, NULL, NULL),
-('SK888', 12345, NULL, NULL);
+INSERT INTO Flyrute (Flyrutenummer, Ukedagskode, Oppstartsdato, Sluttdato, Flyselskapskode, FlytypeNavn) VALUES
+('WF1311', 12345, NULL, NULL, 'WF', 'Dash-8 100'),
+('WF1302', 12345, NULL, NULL, 'WF', 'Dash-8 100'),
+('DY753', 1234567, NULL, NULL, 'DY', 'Boeing 737 800'),
+('SK332', 1234567, NULL, NULL, 'SK', 'Airbus a320neo'),
+('SK888', 12345, NULL, NULL, 'SK', 'Airbus a320neo');
 
 INSERT INTO Delflyrute (Flyrutenummer, Nummer, PlanlagtAvgangstid, PlanlagtAnkomsttid, AvgangsFlyplass, AnkomstFlyplass) VALUES
 ('WF1311', 1, '15:15', '16:20', 'TRD', 'BOO'),
