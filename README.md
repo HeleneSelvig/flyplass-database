@@ -41,6 +41,8 @@ Det er mulig å tømme alt innholdet i databasen, men fortsatt beholde de gitte 
 $ python3 initializeDB.py
 $ python3 brukstilfelle1/brukstilfelle1.py
 ```
+Skal man kjøre brukstilfelle 2 bytter man ut "1" med "2" ("$ python3 brukstilfelle2/brukstilfelle2.py"). Det samme gjelder for de resterende brukstilfellene. 
+
 Output:
  ```
 Table: Flyplass
