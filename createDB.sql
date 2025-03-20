@@ -82,8 +82,8 @@ CREATE TABLE "Flyrute" (
 	"Ukedagskode"	INTEGER NOT NULL,
 	"Oppstartsdato"	TEXT,
 	"Sluttdato"	TEXT,
-	"Flyselskapskode" TEXT,
-	"FlytypeNavn" TEXT,
+	"Flyselskapskode" TEXT NOT NULL
+	"FlytypeNavn" TEXT NOT NULL,
 	PRIMARY KEY("Flyrutenummer"),
 	FOREIGN KEY("Flyselskapskode") REFERENCES "Flyselskap"("Flyselskapskode"),
 	FOREIGN KEY("FlytypeNavn") REFERENCES "Flytype"("FlytypeNavn")
