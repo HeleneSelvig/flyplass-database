@@ -1,10 +1,42 @@
-# Databaseprosjekt, innlevering 2
+# TDT4145 Datamodellering og Databasesystemer - DB2
 
-## Description
-Let people know what your project can do specifically. Provide context and add a link to any reference visitors might be unfamiliar with. A list of Features or a Background subsection can also be added here. If there are alternatives to your project, this is a good place to list differentiating factors.
+Gruppemedlemmer: Helene Kolderup Selvig, Emma Felicia Weiby og Mari Gjul
 
-## Installation
-Within a particular ecosystem, there may be a common way of installing things, such as using Yarn, NuGet, or Homebrew. However, consider the possibility that whoever is reading your README is a novice and would like more guidance. Listing specific steps helps remove ambiguity and gets people to using your project as quickly as possible. If it only runs in a specific context like a particular programming language version or operating system or has dependencies that have to be installed manually, also add a Requirements subsection.
 
-## Usage
-Use examples liberally, and show the expected output if you can. It's helpful to have inline the smallest example of usage that you can demonstrate, while providing links to more sophisticated examples if they are too long to reasonably include in the README.
+### Innholdsfortegnelse
+
+- [Kjøring av databasen](#hvordan-kjøre-databasen)
+- [Resultat fra hver spørring](#resultat-fra-hver-spørring)
+  - [Brukstilfelle 3](#brukstilfelle-3)
+  - [Brukstilfelle 4](#brukstilfelle-4)
+  - [Brukstilfelle 5](#brukstilfelle-5)
+  - [Brukstilfelle 6](#brukstilfelle-6)
+  - [Brukstilfelle 7](#brukstilfelle-7)
+- [Endringer fra DB1](#endringer-fra-db1)
+- [Antagelser](#antagelser)
+
+## Hvordan kjøre databasen
+
+
+## Resultat fra spørringene
+
+For hvert brukstilfelle som gjør en spørring, blir resultatet av spørringen lagret i `output/` mappen i en `.txt` fil med navn som tilsvarer brukstilfellet. Her er en kopi av resultatet fra hver spørring:
+
+### Brukstilfelle 5
+
+```
+(TotalPris)
+--------------------------------------------------
+3150
+```
+
+### Brukstilfelle 7
+
+Sett inn dato for brukstilfelle 4 (Format: ÅÅÅÅ-MM-DD): `2024-02-03`
+
+```
+(StykkeID, AntallBilletter)
+--------------------------------------------------
+('Kongsemnene', 65)
+('Størst av alt er kjærligheten', 36)
+```
