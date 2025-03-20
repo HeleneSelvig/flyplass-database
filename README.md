@@ -6,7 +6,7 @@ Gruppemedlemmer: Helene Kolderup Selvig, Emma Felicia Weiby og Mari Gjul
 ### Innholdsfortegnelse
 
 - [Hvordan kjøre databasen](#hvordan-kjøre-databasen)
-- [Resultat fra hver spørring](#resultat-fra-hver-spørring)
+- [Resultat fra spørringene](#resultat-fra-spørringene)
   - [Brukstilfelle 5](#brukstilfelle-5)
   - [Brukstilfelle 6](#brukstilfelle-6)
   - [Brukstilfelle 8](#brukstilfelle-8)
@@ -22,7 +22,7 @@ Databasen initialiseres ved å kjøre [initializeDB.py](initializeDB.py). Brukst
 
 ### Alternativ 1:
 
-Brukstilfellene 1-4 og 7 kan kjøres gjennom filen [runCases.py](runCases.py). Brukstilfellene bør kjøres i kronologisk rekkefølge for å gi ønsket resultat, og dette skjer automatisk ved å kjøre de gitte filene.  
+Brukstilfellene 1-4 og 7 kan kjøres gjennom filen [runCases.py](runCases.py). Brukstilfellene kjøres kronologisk automatisk ved å kjøre de gitte filene.  
 
 For å kjøre brukstilfelle 1-4 og 7, skriv det følgenede i terminalen:
 
@@ -161,5 +161,7 @@ Rad 10: Ledige seter: B, C, D
 
 
 ## Antagelser
+- Med "skal være tom" tolker vi som at det ikke skal være noen kolonner, tabeller, eller noe som helst i flydb.sqlite filen.
+- Vi antar at i Brukstilfelle 7 når det står "Bestillinger" refererer dette til Billettkjøp.
 - Vi antar at Rad og Bokstav i Setereservasjon er en del av Radnummmrer og Bokstav i Setekonfigurasjon til den gjellende Flytypen som hører til Flyruten man oppretter en Billett for.
 - Antar at Nødutgang i Setekonfigurasjon enten er "TRUE" eller "FALSE".
