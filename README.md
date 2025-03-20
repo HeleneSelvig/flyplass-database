@@ -119,29 +119,17 @@ Input vi har brukt for å generere output:
 - Dato: **2025-04-01**
 
 ```
-Setekonfigurasjon for flytype Dash-8 100:
-Rad 1: C, D
-Rad 2: A, B, C, D
-Rad 3: A, B, C, D
-Rad 4: A, B, C, D
-Rad 5: A, B, C, D
-Rad 6: A, B, C, D
-Rad 7: A, B, C, D
-Rad 8: A, B, C, D
-Rad 9: A, B, C, D
-Rad 10: A, B, C, D
-
-Delflyvning nummer 1:
-Rad 1: Ledige seter: D
-Rad 2: Ledige seter: B, C, D
-Rad 3: Ledige seter: B, C, D
-Rad 4: Ledige seter: B, C, D
-Rad 5: Ledige seter: B, C, D
-Rad 6: Ledige seter: B, C, D
-Rad 7: Ledige seter: B, C, D
-Rad 8: Ledige seter: B, C, D
-Rad 9: Ledige seter: B, C, D
-Rad 10: Ledige seter: B, C, D
+Ledige seter for flyvningen:
+Rad 1: D
+Rad 2: B, C, D
+Rad 3: A, C, D
+Rad 4: B, C, D
+Rad 5: A, B, D
+Rad 6: B, C, D
+Rad 7: A, B, C
+Rad 8: A, B, C
+Rad 9: B, C, D
+Rad 10: B, C, D
 ```
 **NB!** Output er generert etter å ha kjørt brukstilfelle 7, derfor er noen seter opptatt i vår output.
 
